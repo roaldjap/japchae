@@ -5,7 +5,7 @@
   Leave it empty ("") to keep the Facebook button hidden.
   The button appears automatically once a URL is set.
 */
-window.JAPCHAE_FACEBOOK_URL = "";
+window.JAPCHAE_FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61591081605792";
 
 (function () {
   var url = (window.JAPCHAE_FACEBOOK_URL || "").trim();

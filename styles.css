@@ -50,10 +50,10 @@
 
   --content-max-width: 480px;
   --page-pad-x: 24px;
-  --avatar-size: 136px;
-  --button-min-height: 56px;
-  --button-radius: 12px;
-  --button-gap: 12px;
+  --avatar-size: 160px;
+  --button-min-height: 68px;
+  --button-radius: 14px;
+  --button-gap: 16px;
   --divider-gradient: linear-gradient(90deg, transparent, #B28659 15%, #F1CE97 50%, #B28659 85%, transparent);
 }
 
@@ -76,7 +76,7 @@ body {
   font-family: var(--font-body), var(--font-emoji);
   font-size: 16px;
   line-height: 1.5;
-  background: var(--black);
+  background: transparent;
 }
 
 img {
@@ -88,16 +88,20 @@ img {
 .page-bg {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
   background-color: var(--black);
-  background-image: url("assets/bg-pattern-tile.png");
-  background-position: 0 0;
-  background-size: 128px 128px;
-  background-repeat: repeat;
+  background-image:
+    radial-gradient(ellipse 70% 42% at 8% 0%, rgba(215, 43, 34, 0.34), transparent 62%),
+    radial-gradient(ellipse 62% 38% at 100% 100%, rgba(190, 38, 38, 0.32), transparent 64%),
+    url("assets/bg-pattern-tile.png");
+  background-position: 0 0, 0 0, 0 0;
+  background-size: auto, auto, 128px 128px;
+  background-repeat: no-repeat, no-repeat, repeat;
 }
 
-.page-bg::before {
-  content: "";
+.page-bg-hero {
   position: absolute;
   top: 0;
   left: 50%;
@@ -111,10 +115,13 @@ img {
   );
   background-position: center top;
   background-repeat: no-repeat;
-  background-size: 100% auto;
+  /* Stretch the portrait artwork to the viewport so corner streaks stay visible. */
+  background-size: 100% 100%;
 }
 
 .page {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: var(--content-max-width);
   min-height: 100vh;
@@ -139,15 +146,17 @@ img {
   width: var(--avatar-size);
   height: var(--avatar-size);
   object-fit: contain;
-  filter: drop-shadow(0 0 20px rgba(215, 43, 34, 0.55));
+  filter:
+    drop-shadow(0 0 10px rgba(215, 43, 34, 0.7))
+    drop-shadow(0 0 28px rgba(215, 43, 34, 0.55));
 }
 
 .brand-name {
-  margin: 20px 0 0;
+  margin: 22px 0 0;
   font-family: var(--font-headline);
   font-weight: 900;
   font-style: italic;
-  font-size: clamp(26px, 8.8vw, 44px);
+  font-size: clamp(28px, 9.2vw, 44px);
   line-height: 1.1;
   letter-spacing: -0.005em;
   text-transform: uppercase;
@@ -186,15 +195,19 @@ img {
   color: var(--white);
   font-family: var(--font-body), var(--font-emoji);
   font-weight: 400;
-  font-size: 16px;
-  line-height: 22px;
+  font-size: 18px;
+  line-height: 26px;
+}
+
+.bio-line {
+  display: block;
 }
 
 .divider {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 20px 0;
+  margin: 22px 0;
 }
 
 .divider-line {
@@ -224,10 +237,10 @@ img {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   width: 100%;
   min-height: var(--button-min-height);
-  padding: 0 18px 0 12px;
+  padding: 0 20px 0 18px;
   overflow: hidden;
   border: 1px solid var(--red);
   border-radius: var(--button-radius);
@@ -235,10 +248,12 @@ img {
   color: var(--white);
   font-family: var(--font-body);
   font-weight: 600;
-  font-size: 17px;
+  font-size: 19px;
   line-height: 1;
   text-decoration: none;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+  box-shadow:
+    0 0 16px rgba(190, 38, 38, 0.28),
+    0 3px 10px rgba(0, 0, 0, 0.42);
   transition:
     background 140ms ease,
     border-color 140ms ease,
@@ -258,17 +273,13 @@ img {
   pointer-events: none;
 }
 
-.icon-tile {
+.link-emoji {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  flex: 0 0 34px;
-  border-radius: 8px;
-  background: var(--black);
-  border: 1px solid rgba(178, 134, 89, 0.3);
-  font-size: 20px;
+  width: 28px;
+  flex: 0 0 28px;
+  font-size: 24px;
   line-height: 1;
   font-family: var(--font-emoji);
 }
@@ -279,8 +290,8 @@ img {
 
 .chevron {
   margin-left: auto;
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   flex: 0 0 auto;
   border-right: 2px solid var(--gold-text);
   border-top: 2px solid var(--gold-text);
@@ -290,12 +301,9 @@ img {
 .link-button--primary {
   border-color: var(--red-highlight);
   background: linear-gradient(135deg, #BE2626, #8E1F1C);
-  box-shadow: 0 2px 18px rgba(215, 43, 34, 0.45);
-}
-
-.link-button--primary .icon-tile {
-  background: rgba(15, 12, 13, 0.3);
-  border-color: transparent;
+  box-shadow:
+    0 0 22px rgba(215, 43, 34, 0.5),
+    0 2px 18px rgba(215, 43, 34, 0.45);
 }
 
 .link-button--primary .chevron {
@@ -305,7 +313,7 @@ img {
 .live-badge {
   display: inline-flex;
   align-items: center;
-  height: 18px;
+  height: 20px;
   padding: 0 8px;
   margin-left: auto;
   background: var(--black);
@@ -398,18 +406,26 @@ img {
 @media (max-width: 339px) {
   :root {
     --page-pad-x: 16px;
+    --avatar-size: 148px;
+    --button-min-height: 64px;
+  }
+
+  .link-button {
+    font-size: 18px;
   }
 }
 
 @media (min-width: 480px) {
   :root {
-    --avatar-size: 152px;
+    --avatar-size: 176px;
   }
 }
 
 @media (min-width: 768px) {
-  .page-bg::before {
-    background-size: cover;
+  .page-bg-hero {
+    /* Keep the full portrait width; the repeating tile fills the rest of the viewport. */
+    background-size: 100% auto;
+    background-position: center top;
   }
 }
 

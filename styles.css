@@ -284,6 +284,12 @@ img {
   font-family: var(--font-emoji);
 }
 
+.link-emoji svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
 .link-label {
   min-width: 0;
 }
